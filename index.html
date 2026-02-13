@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #2b0035, #120018, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    cursor: none;
+    padding: 10px;
+    box-sizing: border-box;
+}
+.cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(45deg);
+    pointer-events: none;
+    box-shadow: 0 0 15px red, 0 0 30px pink;
+    z-index: 999;
+}
+.cursor:before,
+.cursor:after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+}
+.cursor:before { top: -10px; }
+.cursor:after { left: -10px; }
+.card {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px #ff4dff70;
+    width: 90%;
+    max-width: 500px;
+    transition: all 0.3s ease;
+}
+.hidden { display: none; }
+.gradient-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5em;
+    background: linear-gradient(45deg, #d16ba5, #c777b9, #845ec2, #ff66ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 15px 0;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.special-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.3em;
+    color: #ff99cc;
+    margin-bottom: 20px;
+}
+.valentine-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2em;
+    background: linear-gradient(45deg, #ff66ff, #d16ba5, #c777b9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-top: 25px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+button {
+    padding: 10px 20px;
+    margin: 8px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(45deg, #ff00cc, #ff66ff);
+    color: white;
+    cursor: pointer;
+    font-size: 1em;
+    transition: transform 0.2s;
+}
+button:hover { transform: scale(1.1); }
+.gifts {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+.gift {
+    background: #ffffff10;
+    padding: 15px;
+    border-radius: 15px;
+    width: 120px;
+    flex: 1 1 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 15px #ff66ff40;
+    transition: transform 0.2s;
+}
+.gift:hover { transform: scale(1.05); }
+.gift img { width: 80px; height: auto; margin-bottom: 10px; }
+.heart {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: pink;
+    transform: rotate(45deg);
+    animation: float 8s linear infinite;
+    opacity: .5;
+}
+.heart:before,
+.heart:after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: pink;
+    border-radius: 50%;
+}
+.heart:before { top: -25px; }
+.heart:after { left: -25px; }
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(45deg); }
+    100% { transform: translateY(-10vh) rotate(45deg); }
+}
+.gift-title { position: relative; background: #c92265; padding: 15px 20px; border-radius: 20px; margin-bottom: 20px; text-align: center; box-shadow: 0 0 15px #ff99cc50; }
+.gift-title h2 { font-family: 'Dancing Script', cursive; font-size: 2em; background: linear-gradient(45deg, #d16ba5, #ff66ff, #c777b9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin:0; }
+.heart-icon { position: absolute; top: 10px; right: 15px; font-size: 1.5em; }
+.message-box { background: #f316b4; padding: 15px 20px; border-radius: 20px; margin-bottom: 15px; box-shadow: 0 0 10px #ff99cc40; font-family: 'Poppins', sans-serif; font-size: 1em; line-height: 1.5; position: relative; }
+.message-box::after { content: "💕"; position: absolute; top: 10px; right: 15px; font-size: 1.2em; }
+.slider img { width: 100%; max-width: 250px; border-radius: 15px; }
+.note { font-family: 'Dancing Script', cursive; font-size: 1.1rem; line-height: 1.5; background: linear-gradient(45deg, #aa2c6b, #bdb2bd, #d16ba5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-align: center; padding: 15px; margin-top: 15px; text-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); }
+
+/* FINAL BOX */
+#finalBox {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.9);
+    padding: 25px 30px;
+    border-radius: 25px;
+    text-align: center;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 0 40px #ff99cc70;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+#finalBox.show {
+    display: block;
+    opacity: 1;
+}
+#finalBox h2 { font-family: 'Dancing Script', cursive; font-size: 1.8em; color: #ff2d99; margin-bottom: 10px; }
+#finalBox p { font-family: 'Poppins', sans-serif; color: #ff3399; font-size: 1.1em; margin-bottom: 15px; }
+
+@media (max-width:600px) {
+    .card { padding: 20px; width: 95%; }
+    h2, h3 { font-size: 1.6em; }
+    button { padding: 8px 15px; font-size: 0.9em; }
+    .gifts { flex-direction: column; gap: 10px; }
+    .gift { width: 80%; margin: 0 auto; }
+}
+</style>
+</head>
+
+<body>
+<div class="cursor" id="cursor"></div>
+
+<!-- START CARD -->
+<div class="card" id="start">
+    <img src="./sticker.webp" alt="Sticker" style="width:100px; margin-bottom:20px;">
+    <h2 class="gradient-text">Will You Be My<br>Valentine? 🫧</h2>
+    <button onclick="yes()">YES 🦢</button>
+    <button id="no">NO 🌸</button>
+</div>
+
+<!-- MAIN CARD -->
+<div class="card hidden" id="main">
+    <h2 class="gradient-text">You Said YES 💍</h2>
+    <p class="special-text">Here’s Something Special For You 🥹</p>
+    <div class="gifts">
+        <div class="gift">
+            <img src="./card sticker 2.webp" alt="Gift 1">
+            <button onclick="openGift(1)">Open</button>
+        </div>
+        <div class="gift">
+            <img src="./card sticker3.webp" alt="Gift 2">
+            <button onclick="openGift(2)">Open</button>
+        </div>
+        <div class="gift">
+            <img src="./card sticker4.webp" alt="Gift 3">
+            <button onclick="openGift(3)">Open</button>
+        </div>
+    </div>
+    <h3 class="valentine-text">You Are My Valentine ❤️</h3>
+    <p class="note">My Promise To You 💌 <br> I am not be yur first date,<br /> first kiss or first love, but I <br /> just want to be yur last everything 🌹<br /> I promise yu to be with yu ,i promise to be find a new 🥀 reason<br /> every day to 😍 fall even more 🖤😚 <br />in luv wd yuh....💋💋💋<br /> I love yu 🥰🤗💋so so <br />soooooooooooo much✨🥀💝💋💕 <br />thank yu <br /> sooooo muchhhhhh for making <br /> myyyy all days as love days ..... <br />🩷😘🤗 <br /> muwahhhhhhhhhhhhhhh</p>
+   <button onclick="openGift('start')">⬅ Back </button> 
+</div>
+
+<!-- GIFT 1 -->
+<div class="card hidden" id="gift1">
+    <!-- Heading -->
+    <div class="gift-title">
+        <span class="heart-icon">🍫</span>
+        <h2>Best Wishes ✨</h2>
+    </div>
+
+    <!-- Message Boxes gift 1 -->
+    <div class="message-box" style="background: rgba(255, 255, 255, 0.2); box-shadow: 0 0 15px #ff99cc70;">
+        <p>
+        To the man who holds my heart. Thank you for being my best friend and my greatest adventure. You make every day feel like Valentine's Day. I love you endlessly beautiful. 💕
+        </p>
+    </div>
+
+    <div class="message-box" style="background: rgba(255, 255, 255, 0.2); box-shadow: 0 0 15px #ff99cc70;">
+        <p>
+        Happy Valentine's Day to my favourite person. Your smile is my sunshine and your love is my heart. I am so incredibly lucky to walk through this life by your side. 💍🩶🪄🪞
+        </p>
+    </div>
+
+    <!-- Buttons -->
+    <button onclick="openGift(2)">Next Gift ➜</button>
+    <!-- <button onclick="openGift('start')">⬅ Back </button>              -->
+</div>
+
+<!-- GIFT 2 -->
+<div class="card hidden" id="gift2">
+    <h3>Quiz Time 😄</h3>
+    <p>My favorite food?</p>
+    <button>Biryani</button>
+    <button>Zinger Burger</button>
+    <button>Nuggets</button>
+
+    <p>My favorite thing?</p>
+    <button>Chocolate</button>
+    <button>Flowers</button>
+    <button>Dresses</button>
+    <button>Jewellery</button>
+
+    <p>Who do I love most? 😉</p>
+    <button>You ❤️</button>
+    <button onclick="openGift(3)">Next Gift ➜</button>
+    <!-- <button onclick="openGift(1)">⬅ Back to Wishes</button> -->
+</div>
+
+<!-- GIFT 3 MEMORIES -->
+<div class="card hidden" id="gift3">
+    <h2>Our Memories 📸</h2>
+    <div class="slider">
+        <img id="photo" src="./pic1.jpeg" style="width:100%; max-width:250px; border-radius:15px;">
+    </div>
+    <button id="nextPhotoBtn" onclick="nextPhoto()">Swipe ➜</button>
+</div>
+
+<!-- FINAL BOX -->
+<div id="finalBox">
+    <h2>Now we are husband & wife forever 💍</h2>
+    <p>#Ayira</p>
+    <button onclick="backToValentine()">Back to Valentine</button>
+</div>
+
+<script>
+const start = document.getElementById("start");
+const main = document.getElementById("main");
+const no = document.getElementById("no");
+const finalBox = document.getElementById("finalBox");
+const photoElem = document.getElementById("photo");
+const nextBtn = document.getElementById("nextPhotoBtn");
+const photos = ["./pic1.jpeg","./pic2.jpeg","./pic3.jpeg","./pic4.jpeg"];
+let currentIndex = 0;
+let finalBoxShown = false;
+
+function yes(){
+    start.classList.add("hidden");
+    main.classList.remove("hidden");
+}
+
+no.onmouseover = () => {
+    no.style.position = "absolute";
+    no.style.left = Math.random() * 80 + "vw";
+    no.style.top = Math.random() * 80 + "vh";
+}
+
+function openGift(n){
+    document.querySelectorAll(".card").forEach(c => c.classList.add("hidden"));
+    const el = document.getElementById("gift"+n) || document.getElementById(n);
+    if(el) el.classList.remove("hidden");
+    // hide finalBox if user goes back
+    finalBox.classList.remove("show");
+    if(n==='start'){
+        currentIndex = 0; // reset slider to first photo
+    }
+}
+
+function backToValentine(){
+    finalBox.classList.remove("show");
+    openGift('start');
+}
+
+function heart(){
+    let h = document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+}
+setInterval(heart,500);
+
+document.addEventListener("mousemove", e=>{
+    document.getElementById("cursor").style.left = e.clientX + "px";
+    document.getElementById("cursor").style.top = e.clientY + "px";
+});
+
+function nextPhoto(){
+    if(currentIndex < photos.length-1){
+        currentIndex++;
+        photoElem.src = photos[currentIndex];
+    }
+
+    if(currentIndex === photos.length-1 && !finalBoxShown){
+        nextBtn.classList.add("hidden"); // hide swipe
+        finalBoxShown = true;
+        setTimeout(()=> finalBox.classList.add("show"), 2000);
+    }
+}
+</script>
+</body>
+</html>
+
+
